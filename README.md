@@ -1,6 +1,6 @@
 # Endpoint-Preserving, Attention-Calibrated Quantization for 2–3-Bit KV Caches
 
-Official reproducible code and raw result logs for **arXiv v1**:
+Official reproducible code and raw result logs for **v1**:
 *Endpoint-Preserving, Attention-Calibrated Quantization for 2–3-Bit KV Caches* (Meng Xie, December 2026).
 
 ## Repository Layout
