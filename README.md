@@ -1,4 +1,4 @@
-# Endpoint-Preserving Quantization for 2–3-Bit KV Caches (v3)
+# Endpoint-Preserving Quantization for 2–3-Bit KV Caches
 
 Reproducible code, Kaggle notebooks, and raw result logs for **v3** of
 *Endpoint-Preserving Quantization for 2–3-Bit KV Caches* (Meng Xie, December 2026).
@@ -83,6 +83,51 @@ codebook is slightly better still (10.8799, +12.9%). On C4 validation at 3-bit, 
 - Decode latency (prefill 2048, 64 generated tokens): FP16 143.36 ms/token, KIVI-INT 2-bit 143.28 ms/token,
   Pinned-LUT 2-bit 143.31 ms/token (+0.03 ms/token vs KIVI-INT), Pinned-LUT 3-bit 143.35 ms/token.
 
+## Stage 5: LongBench Downstream Evaluation (`Qwen/Qwen2.5-7B`, 2-bit, `R=128`, `G=128`)
+
+Downstream check on four LongBench tasks (Qasper, HotpotQA, TriviaQA: QA F1; LCC: code edit
+similarity) run on Kaggle GPU T4 x2 (6052 s total).
+
+Protocol:
+- Methods: FP16, `KIVI-INT`, `LloydMax-Asym` (unpinned), `Pinned-c-MSE` (`EP2-MSE`; K c=0.27, V c=0.26),
+  `Pinned-c-Attn` (`EP2-Attn`; K c=0.29, V c=0.27).
+- Codebooks: the exact 2-bit Stage 3 `Qwen2.5-7B` codebooks calibrated on WikiText-2 `train` only
+  (no LongBench calibration).
+- Official LongBench prompt templates (base model, no chat template), middle truncation to 4096 tokens,
+  greedy decoding, 64 new tokens for Qasper/LCC and 32 for HotpotQA/TriviaQA, official LongBench scorers.
+- Subset: the first 40 examples per task (file order) whose prompt has at least 1024 tokens.
+  This is a subset (LongBench has 200 examples per QA task and 500 for LCC), so absolute scores
+  are not comparable to full-set LongBench results.
+- Mean prompt tokens after truncation / prompts middle-truncated: Qasper 3900 / 28, HotpotQA 4033 / 38,
+  TriviaQA 3952 / 35, LCC 2627 / 7.
+
+| Method | Qasper (QA F1) | HotpotQA (QA F1) | TriviaQA (QA F1) | LCC (Code Sim) | Avg |
+|---|---|---|---|---|---|
+| FP16 | **14.93** | 19.62 | **87.75** | **79.10** | **50.35** |
+| KIVI-INT | 13.09 | 23.51 | 77.85 | 56.45 | 42.72 |
+| LloydMax-Asym | 12.73 | 17.96 | 55.28 | 73.83 | 39.95 |
+| Pinned-c-MSE | 13.65 | 31.49 | 81.50 | 50.02 | 44.16 |
+| Pinned-c-Attn | 14.79 | **33.37** | 83.84 | 58.55 | 47.64 |
+
+Observations:
+- FP16 has the highest official average (50.35); among quantized methods `Pinned-c-Attn` is highest (47.64),
+  ahead of `Pinned-c-MSE` (44.16), KIVI-INT (42.72), and `LloydMax-Asym` (39.95).
+- On LCC, `LloydMax-Asym` (73.83) beats both pinned variants (58.55, 50.02), and KIVI-INT (56.45) beats
+  `Pinned-c-MSE` (50.02).
+- On HotpotQA, KIVI-INT, `Pinned-c-MSE`, and `Pinned-c-Attn` score above FP16. Inspection of the saved
+  per-example predictions shows that the base model often continues after the short answer with a new line
+  of prompt-like text; the official scorer keeps this text for Qasper and HotpotQA, lowering precision.
+  FP16 continues on 18/40 HotpotQA outputs vs 4/40 (`Pinned-c-MSE`) and 8/40 (`Pinned-c-Attn`), and on
+  39/40 Qasper outputs.
+- Diagnostic only (not the official protocol): scoring only the first line of Qasper and HotpotQA outputs
+  gives Qasper 43.85 / 20.91 / 24.81 / 23.42 / 22.36 and HotpotQA 36.17 / 31.51 / 33.00 / 33.30 / 40.43
+  (FP16 / KIVI-INT / LloydMax-Asym / Pinned-c-MSE / Pinned-c-Attn). Under this diagnostic, only
+  `Pinned-c-Attn` stays above FP16 on HotpotQA (+4.26, paired bootstrap 95% CI [-2.76, +12.26]),
+  and FP16 leads Qasper by about 19-23 points.
+- With 40 examples per task, paired bootstrap intervals are wide.
+
+The JSON file stores every per-example prediction, reference answer, and score.
+
 ## v2 Key Results
 
 ### 2-bit, residual window `R=128`: WikiText-2 test
@@ -160,6 +205,23 @@ endpoint-preserving variant. The consistent gains are observed for `R=128`.
 | 3 | KIVI-INT | **8.9226 (0.0248)** | 13.9240 (0.0142) | 5/5 | 7,488 |
 | 3 | **Riemann-Attn-NN** | 8.9362 (0.0264) | **13.8857 (0.0115)** | 5/5 | 7,488 |
 
+## Stage 5 Downstream Evaluation: LongBench Subset (`Qwen/Qwen2.5-7B`, 2-bit, `R=128`)
+
+Exploratory subset check on four LongBench tasks (`qasper`, `hotpotqa`, `triviaqa`, `lcc`; first `n=40` examples in file order with prompt length `>= 1,024` tokens, indices `0..39`, middle-truncated to `4,096` tokens, greedy decoding, base model without chat template). All codebooks are the exact WikiText-2 `train`-calibrated 2-bit `Qwen2.5-7B` codebooks (`Pinned-c-MSE`: `c_K=0.27, c_V=0.26`; `Pinned-c-Attn`: `c_K=0.29, c_V=0.27`).
+
+| Method | Qasper (QA F1) | HotpotQA (QA F1) | TriviaQA (QA F1) | LCC (Code Sim) | Unweighted Desc. Avg |
+|---|---|---|---|---|---|
+| FP16 | **14.93** (1st-line: 43.85) | 19.62 (1st-line: 36.17) | **87.75** | **79.10** | **50.35** |
+| KIVI-INT | 13.09 (20.91) | 23.51 (31.51) | 77.85 | 56.45 | 42.73 |
+| LloydMax-Asym | 12.73 (24.81) | 17.96 (33.00) | 55.28 | 73.83 | 39.95 |
+| Pinned-c-MSE (`EP2-MSE`) | 13.65 (23.42) | 31.49 (33.30) | 81.50 | 50.02 | 44.17 |
+| Pinned-c-Attn (`EP2-Attn`) | 14.79 (22.36) | **33.37** (40.43) | 83.84 | 58.55 | 47.64 |
+
+Key paired percentile bootstrap 95% CIs (10,000 resamples of the 40 example indices, `numpy.random.default_rng(42)` re-initialized for each comparison, the same indices applied to both methods, 2.5th/97.5th percentiles; ties are exact per-example score equality; nominal intervals, not adjusted for multiple comparisons; `n=40`):
+- **TriviaQA**: `EP2-Attn` and `EP2-MSE` significantly beat `LloydMax-Asym` (`+28.56 [+18.08, +39.38]` and `+26.22 [+15.15, +37.56]`); differences vs `KIVI-INT` cross zero (`+6.00 [-2.99, +15.57]`, `+3.65 [-3.26, +11.49]`). `KIVI-INT` itself falls significantly below FP16 (`-9.90* [-20.30, -0.07]`, 1 win / 31 ties / 8 losses), whereas `EP2-Attn` and `EP2-MSE` do not.
+- **LCC**: `LloydMax-Asym` significantly outperforms `KIVI-INT` (`+17.38 [+6.33, +28.55]`), `EP2-Attn` (`+15.28 [+4.40, +26.12]`), and `EP2-MSE` (`+23.80 [+14.12, +33.43]`); `EP2-MSE` is numerically weakest (`50.02` vs `KIVI-INT 56.45`, `-6.42 [-17.30, +5.10]`).
+- **HotpotQA**: Under post-hoc first-line rescoring, `KIVI-INT` (`-4.66 [-14.16, +3.87]`) and `EP2-MSE` (`-2.87 [-10.71, +4.90]`) fall below FP16 (consistent with FP16 multi-line continuation), while `EP2-Attn` remains numerically above FP16 (`+4.26 [-2.76, +12.26]`, not statistically significant).
+
 ## Repository Layout
 
 ```
@@ -175,7 +237,8 @@ endpoint-preserving variant. The consistent gains are observed for `R=128`.
 ├── notebooks/
 │   ├── kaggle_stage2_pythia14b.ipynb      # Stage 2: pythia-1.4b (MHA) on Kaggle GPU T4 x2, incl. 5-seed stability
 │   ├── kaggle_stage3_qwen7b.ipynb         # Stage 3: Qwen2.5-7B (GQA) on Kaggle GPU T4 x2 (device_map="auto")
-│   └── kaggle_stage4_12b.ipynb            # Stage 4: Mistral-Nemo-Base-2407 (12.25B, GQA 4x) on Kaggle GPU T4 x2 (device_map="auto")
+│   ├── kaggle_stage4_12b.ipynb            # Stage 4: Mistral-Nemo-Base-2407 (12.25B, GQA 4x) on Kaggle GPU T4 x2 (device_map="auto")
+│   └── kaggle_stage5_longbench.ipynb      # Stage 5: Qwen2.5-7B LongBench subset (4 tasks, 2-bit, R=128) on Kaggle GPU T4 x2
 └── results/
     ├── stage0b_fair_results.json          # Raw Stage 0b metrics (Qwen2.5-0.5B)
     ├── stage1_3b_kivi_results.json        # Raw Stage 1 metrics (Qwen2.5-3B)
@@ -186,7 +249,9 @@ endpoint-preserving variant. The consistent gains are observed for `R=128`.
     ├── stage3_qwen7b_results.json         # Stage 3 raw metrics (Qwen2.5-7B)
     ├── stage3_qwen7b_results.md           # Stage 3 tables (Qwen2.5-7B)
     ├── stage4_mistral_nemo_12b_results.json  # Stage 4 raw metrics (Mistral-Nemo-Base-2407)
-    └── stage4_mistral_nemo_12b_results.md    # Stage 4 tables (Mistral-Nemo-Base-2407)
+    ├── stage4_mistral_nemo_12b_results.md    # Stage 4 tables (Mistral-Nemo-Base-2407)
+    ├── stage5_qwen7b_longbench_results.json  # Stage 5 LongBench subset raw metrics and per-example predictions (Qwen2.5-7B)
+    └── stage5_qwen7b_longbench_results.md    # Stage 5 LongBench subset tables (Qwen2.5-7B)
 ```
 
 ## Quick Start
@@ -231,6 +296,10 @@ are split across both T4 GPUs with `device_map="auto"`.
 8. Reproduce v3 **Stage 4** (`mistralai/Mistral-Nemo-Base-2407`, FP16): import `notebooks/kaggle_stage4_12b.ipynb` into
 Kaggle with Accelerator = GPU T4 x2 and Internet = ON, then run all cells. The FP16 weights (~24.5 GB)
 are split across both T4 GPUs with `device_map="auto"`.
+
+9. Reproduce **Stage 5** (`Qwen/Qwen2.5-7B` LongBench subset, 2-bit): import `notebooks/kaggle_stage5_longbench.ipynb` into
+Kaggle with Accelerator = GPU T4 x2 and Internet = ON, then run all cells. The notebook downloads the LongBench
+`data.zip` from Hugging Face; the raw LongBench data files are not stored in this repository.
 
 ## License
 
