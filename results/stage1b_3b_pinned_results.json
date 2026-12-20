@@ -1,0 +1,1716 @@
+{
+  "model": "Qwen/Qwen2.5-3B",
+  "dtype": "torch.float16",
+  "smoke": false,
+  "G": 128,
+  "R": 128,
+  "seq": 2048,
+  "n_test_seq": 4,
+  "num_layers": 36,
+  "num_q_heads": 16,
+  "num_kv_heads": 2,
+  "head_dim": 128,
+  "ppl_fp16_streaming": 8.703720848744652,
+  "calibration": {
+    "2bit/KIVI-INT": {
+      "K": {
+        "c": 0.3333333333333333,
+        "cal_mse_z": 0.036998211492515774,
+        "cal_attn_mse": 0.008434140548464105,
+        "levels": [
+          -1.0,
+          -0.333333,
+          0.333333,
+          1.0
+        ],
+        "thr": [
+          -0.666667,
+          -0.0,
+          0.666667
+        ]
+      },
+      "V": {
+        "c": 0.3333333333333333,
+        "cal_mse_z": 0.03640390221190511,
+        "cal_attn_mse": 0.008129874474131308,
+        "levels": [
+          -1.0,
+          -0.333333,
+          0.333333,
+          1.0
+        ],
+        "thr": [
+          -0.666667,
+          -0.0,
+          0.666667
+        ]
+      }
+    },
+    "2bit/LloydMax-Asym": {
+      "K": {
+        "cal_mse_z": 0.018539217252666496,
+        "cal_attn_mse": 0.021576847396924375,
+        "levels": [
+          -0.630358,
+          -0.193995,
+          0.1907,
+          0.631076
+        ],
+        "thr": [
+          -0.412177,
+          -0.001648,
+          0.410888
+        ]
+      },
+      "V": {
+        "cal_mse_z": 0.017199514771619368,
+        "cal_attn_mse": 0.010210183898986239,
+        "levels": [
+          -0.588136,
+          -0.17899,
+          0.178365,
+          0.589457
+        ],
+        "thr": [
+          -0.383563,
+          -0.000312,
+          0.383911
+        ]
+      }
+    },
+    "2bit/Riemann-TailMatched": {
+      "K": {
+        "a": 0.1401910465212167,
+        "b": 2.1363916779352015,
+        "c": 0.2861584254412766,
+        "cal_mse_z": 0.0347567558907145,
+        "cal_attn_mse": 0.007289790008750667,
+        "levels": [
+          -1.0,
+          -0.286158,
+          0.286158,
+          1.0
+        ],
+        "thr": [
+          -0.616848,
+          -0.0,
+          0.616848
+        ]
+      },
+      "V": {
+        "a": 0.04031250000000001,
+        "b": 1.317423282912403,
+        "c": 0.27063497305855144,
+        "cal_mse_z": 0.032440812521975726,
+        "cal_attn_mse": 0.009237891266820952,
+        "levels": [
+          -1.0,
+          -0.270635,
+          0.270635,
+          1.0
+        ],
+        "thr": [
+          -0.599582,
+          -0.0,
+          0.599582
+        ]
+      }
+    },
+    "2bit/Riemann-NN": {
+      "K": {
+        "a": 0.1401910465212167,
+        "b": 2.1363916779352015,
+        "c": 0.2861584254412766,
+        "cal_mse_z": 0.034399580300362116,
+        "cal_attn_mse": 0.006997676455284818,
+        "levels": [
+          -1.0,
+          -0.286158,
+          0.286158,
+          1.0
+        ],
+        "thr": [
+          -0.643079,
+          0.0,
+          0.643079
+        ]
+      },
+      "V": {
+        "a": 0.04031250000000001,
+        "b": 1.317423282912403,
+        "c": 0.27063497305855144,
+        "cal_mse_z": 0.031867895802089555,
+        "cal_attn_mse": 0.008645715455107469,
+        "levels": [
+          -1.0,
+          -0.270635,
+          0.270635,
+          1.0
+        ],
+        "thr": [
+          -0.635317,
+          0.0,
+          0.635317
+        ]
+      }
+    },
+    "2bit/Pinned-c-MSE": {
+      "K": {
+        "c": 0.27,
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.03426803613548426,
+        "cal_attn_mse": 0.006602668328923755,
+        "levels": [
+          -1.0,
+          -0.27,
+          0.27,
+          1.0
+        ],
+        "thr": [
+          -0.635,
+          0.0,
+          0.635
+        ]
+      },
+      "V": {
+        "c": 0.26,
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.031726109267639115,
+        "cal_attn_mse": 0.008715651856618933,
+        "levels": [
+          -1.0,
+          -0.26,
+          0.26,
+          1.0
+        ],
+        "thr": [
+          -0.63,
+          0.0,
+          0.63
+        ]
+      }
+    },
+    "2bit/Pinned-c-Tail": {
+      "K": {
+        "c": 0.27,
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.03426803613548426,
+        "cal_attn_mse": 0.006602668328923755,
+        "levels": [
+          -1.0,
+          -0.27,
+          0.27,
+          1.0
+        ],
+        "thr": [
+          -0.635,
+          0.0,
+          0.635
+        ]
+      },
+      "V": {
+        "c": 0.33,
+        "lam": 16.0,
+        "q": 4,
+        "cal_mse_z": 0.03600074651300929,
+        "cal_attn_mse": 0.008131291207973845,
+        "levels": [
+          -1.0,
+          -0.33,
+          0.33,
+          1.0
+        ],
+        "thr": [
+          -0.665,
+          0.0,
+          0.665
+        ]
+      }
+    },
+    "2bit/Pinned-c-Attn": {
+      "K": {
+        "c": 0.22,
+        "cal_mse_z": 0.036213391805669584,
+        "cal_attn_mse": 0.005956183014253232,
+        "levels": [
+          -1.0,
+          -0.22,
+          0.22,
+          1.0
+        ],
+        "thr": [
+          -0.61,
+          0.0,
+          0.61
+        ]
+      },
+      "V": {
+        "c": 0.32,
+        "cal_mse_z": 0.03490126848772578,
+        "cal_attn_mse": 0.008101076632253049,
+        "levels": [
+          -1.0,
+          -0.32,
+          0.32,
+          1.0
+        ],
+        "thr": [
+          -0.66,
+          0.0,
+          0.66
+        ]
+      }
+    },
+    "3bit/KIVI-INT": {
+      "K": {
+        "cal_mse_z": 0.006689030148685357,
+        "cal_attn_mse": 0.0012192757726552372,
+        "levels": [
+          -1.0,
+          -0.714286,
+          -0.428571,
+          -0.142857,
+          0.142857,
+          0.428571,
+          0.714286,
+          1.0
+        ],
+        "thr": [
+          -0.857143,
+          -0.571429,
+          -0.285714,
+          -0.0,
+          0.285714,
+          0.571429,
+          0.857143
+        ]
+      },
+      "V": {
+        "cal_mse_z": 0.006722077378927104,
+        "cal_attn_mse": 0.0012974908495380078,
+        "levels": [
+          -1.0,
+          -0.714286,
+          -0.428571,
+          -0.142857,
+          0.142857,
+          0.428571,
+          0.714286,
+          1.0
+        ],
+        "thr": [
+          -0.857143,
+          -0.571429,
+          -0.285714,
+          -0.0,
+          0.285714,
+          0.571429,
+          0.857143
+        ]
+      }
+    },
+    "3bit/LloydMax-Asym": {
+      "K": {
+        "cal_mse_z": 0.004932982448139002,
+        "cal_attn_mse": 0.006964095404896398,
+        "levels": [
+          -0.831466,
+          -0.542693,
+          -0.312202,
+          -0.103116,
+          0.098914,
+          0.30652,
+          0.540225,
+          0.833292
+        ],
+        "thr": [
+          -0.687079,
+          -0.427447,
+          -0.207659,
+          -0.002101,
+          0.202717,
+          0.423372,
+          0.686759
+        ]
+      },
+      "V": {
+        "cal_mse_z": 0.00465809597825653,
+        "cal_attn_mse": 0.001466015947850489,
+        "levels": [
+          -0.828494,
+          -0.521495,
+          -0.297128,
+          -0.099807,
+          0.089995,
+          0.287366,
+          0.511744,
+          0.81735
+        ],
+        "thr": [
+          -0.674994,
+          -0.409311,
+          -0.198467,
+          -0.004906,
+          0.18868,
+          0.399555,
+          0.664547
+        ]
+      }
+    },
+    "3bit/Riemann-TailMatched": {
+      "K": {
+        "a": 2.5832370974533108,
+        "b": 4.857076710966092,
+        "cal_mse_z": 0.006013609040926058,
+        "cal_attn_mse": 0.000986052326046168,
+        "levels": [
+          -1.0,
+          -0.640652,
+          -0.349562,
+          -0.107088,
+          0.107088,
+          0.349562,
+          0.640652,
+          1.0
+        ],
+        "thr": [
+          -0.81015,
+          -0.488022,
+          -0.22315,
+          -0.0,
+          0.22315,
+          0.488022,
+          0.81015
+        ]
+      },
+      "V": {
+        "a": 7.8665028006071225,
+        "b": 9.399314008078365,
+        "cal_mse_z": 0.005582633313485337,
+        "cal_attn_mse": 0.002844667560111702,
+        "levels": [
+          -1.0,
+          -0.613393,
+          -0.325751,
+          -0.098017,
+          0.098017,
+          0.325751,
+          0.613393,
+          1.0
+        ],
+        "thr": [
+          -0.790527,
+          -0.460301,
+          -0.205912,
+          -0.0,
+          0.205912,
+          0.460301,
+          0.790527
+        ]
+      }
+    },
+    "3bit/Pinned-LM-MSE": {
+      "K": {
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.005921503763750687,
+        "cal_attn_mse": 0.0010097830063386937,
+        "levels": [
+          -1.0,
+          -0.624434,
+          -0.353487,
+          -0.115445,
+          0.11213,
+          0.348294,
+          0.619804,
+          1.0
+        ],
+        "thr": [
+          -0.812217,
+          -0.48896,
+          -0.234466,
+          -0.001657,
+          0.230212,
+          0.484049,
+          0.809902
+        ]
+      },
+      "V": {
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.005427259395683299,
+        "cal_attn_mse": 0.0031716841397913718,
+        "levels": [
+          -1.0,
+          -0.584977,
+          -0.326379,
+          -0.105875,
+          0.105848,
+          0.328195,
+          0.590938,
+          1.0
+        ],
+        "thr": [
+          -0.792489,
+          -0.455678,
+          -0.216127,
+          -1.4e-05,
+          0.217021,
+          0.459566,
+          0.795469
+        ]
+      }
+    },
+    "3bit/Pinned-LM-Tail": {
+      "K": {
+        "lam": 1.0,
+        "q": 4,
+        "cal_mse_z": 0.005960259625274255,
+        "cal_attn_mse": 0.0009780411764192347,
+        "levels": [
+          -1.0,
+          -0.643877,
+          -0.364345,
+          -0.117607,
+          0.119022,
+          0.365569,
+          0.644614,
+          1.0
+        ],
+        "thr": [
+          -0.821938,
+          -0.504111,
+          -0.240976,
+          0.000707,
+          0.242296,
+          0.505091,
+          0.822307
+        ]
+      },
+      "V": {
+        "lam": 16.0,
+        "q": 4,
+        "cal_mse_z": 0.006649709118551495,
+        "cal_attn_mse": 0.0013390081864296615,
+        "levels": [
+          -1.0,
+          -0.708774,
+          -0.432498,
+          -0.14243,
+          0.133654,
+          0.424219,
+          0.704996,
+          1.0
+        ],
+        "thr": [
+          -0.854387,
+          -0.570636,
+          -0.287464,
+          -0.004388,
+          0.278936,
+          0.564607,
+          0.852498
+        ]
+      }
+    },
+    "3bit/Riemann-Attn-NN": {
+      "K": {
+        "lam": 0.25,
+        "q": 8,
+        "a": 7.983637099838508,
+        "b": 12.19673228117683,
+        "cal_mse_z": 0.00597006383882495,
+        "cal_attn_mse": 0.0009111638070180561,
+        "levels": [
+          -1.0,
+          -0.635905,
+          -0.345938,
+          -0.105923,
+          0.105923,
+          0.345938,
+          0.635905,
+          1.0
+        ],
+        "thr": [
+          -0.817952,
+          -0.490921,
+          -0.22593,
+          0.0,
+          0.22593,
+          0.490921,
+          0.817952
+        ]
+      },
+      "V": {
+        "lam": 16.0,
+        "q": 2,
+        "a": 0.12118104455800521,
+        "b": 20.461156964302063,
+        "cal_mse_z": 0.006588689040730844,
+        "cal_attn_mse": 0.0013309071826673364,
+        "levels": [
+          -1.0,
+          -0.708804,
+          -0.42203,
+          -0.139605,
+          0.139605,
+          0.42203,
+          0.708804,
+          1.0
+        ],
+        "thr": [
+          -0.854402,
+          -0.565417,
+          -0.280818,
+          0.0,
+          0.280818,
+          0.565417,
+          0.854402
+        ]
+      }
+    }
+  },
+  "ppl": [
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 11.0190492743965,
+      "L_quant": 0.23587490926861357,
+      "cal_attn_mse_K": 0.008434140548464105,
+      "cal_attn_mse_V": 0.008129874474131308,
+      "test_mse_z_K": 0.03695304662127186,
+      "test_mse_z_V": 0.03637175385460809,
+      "secs": 6.4
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 12.398845905227239,
+      "L_quant": 0.35385277812675714,
+      "cal_attn_mse_K": 0.021576847396924375,
+      "cal_attn_mse_V": 0.010210183898986239,
+      "test_mse_z_K": 0.01853063986033063,
+      "test_mse_z_V": 0.017280299363105937,
+      "secs": 7.1
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Riemann-TailMatched",
+      "ppl": 10.846283968662288,
+      "L_quant": 0.2200719119617159,
+      "cal_attn_mse_K": 0.007289790008750667,
+      "cal_attn_mse_V": 0.009237891266820952,
+      "test_mse_z_K": 0.03467836199776718,
+      "test_mse_z_V": 0.032405227615015096,
+      "secs": 6.48
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Riemann-NN",
+      "ppl": 10.468663023176054,
+      "L_quant": 0.18463570276323885,
+      "cal_attn_mse_K": 0.006997676455284818,
+      "cal_attn_mse_V": 0.008645715455107469,
+      "test_mse_z_K": 0.034322947437909465,
+      "test_mse_z_V": 0.03182547689432761,
+      "secs": 7.11
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-MSE",
+      "ppl": 10.45460837953214,
+      "L_quant": 0.18329225646487754,
+      "cal_attn_mse_K": 0.006602668328923755,
+      "cal_attn_mse_V": 0.008715651856618933,
+      "test_mse_z_K": 0.03418693232557012,
+      "test_mse_z_V": 0.03168152957223356,
+      "secs": 6.18
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-Tail",
+      "ppl": 10.532613613268596,
+      "L_quant": 0.19072588374239716,
+      "cal_attn_mse_K": 0.006602668328923755,
+      "cal_attn_mse_V": 0.008131291207973845,
+      "test_mse_z_K": 0.03417536344172226,
+      "test_mse_z_V": 0.035974684380063855,
+      "secs": 6.79
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-Attn",
+      "ppl": 10.3549684728693,
+      "L_quant": 0.173715832220505,
+      "cal_attn_mse_K": 0.005956183014253232,
+      "cal_attn_mse_V": 0.008101076632253049,
+      "test_mse_z_K": 0.03611097217158035,
+      "test_mse_z_V": 0.03488203325757274,
+      "secs": 6.19
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "KIVI-INT",
+      "ppl": 36.61033203838733,
+      "L_quant": 1.4365798787064081,
+      "cal_attn_mse_K": 0.008434140548464105,
+      "cal_attn_mse_V": 0.008129874474131308,
+      "test_mse_z_K": 0.036988927232515484,
+      "test_mse_z_V": 0.036346003545784496,
+      "secs": 6.92
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "LloydMax-Asym",
+      "ppl": 32.659974036720236,
+      "L_quant": 1.3223996745918303,
+      "cal_attn_mse_K": 0.021576847396924375,
+      "cal_attn_mse_V": 0.010210183898986239,
+      "test_mse_z_K": 0.01849986312138046,
+      "test_mse_z_V": 0.0172951704710916,
+      "secs": 6.27
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Riemann-TailMatched",
+      "ppl": 30.402400078974296,
+      "L_quant": 1.250770937268393,
+      "cal_attn_mse_K": 0.007289790008750667,
+      "cal_attn_mse_V": 0.009237891266820952,
+      "test_mse_z_K": 0.03480524580744612,
+      "test_mse_z_V": 0.032474999696811814,
+      "secs": 6.94
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Riemann-NN",
+      "ppl": 38.90380079848669,
+      "L_quant": 1.4973413347597053,
+      "cal_attn_mse_K": 0.006997676455284818,
+      "cal_attn_mse_V": 0.008645715455107469,
+      "test_mse_z_K": 0.0344976496999152,
+      "test_mse_z_V": 0.0317865535907913,
+      "secs": 6.32
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Pinned-c-MSE",
+      "ppl": 37.461431708642955,
+      "L_quant": 1.4595612979567194,
+      "cal_attn_mse_K": 0.006602668328923755,
+      "cal_attn_mse_V": 0.008715651856618933,
+      "test_mse_z_K": 0.03436240323450571,
+      "test_mse_z_V": 0.03165300963236303,
+      "secs": 6.98
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Pinned-c-Tail",
+      "ppl": 35.18071334071543,
+      "L_quant": 1.3967473979923704,
+      "cal_attn_mse_K": 0.006602668328923755,
+      "cal_attn_mse_V": 0.008131291207973845,
+      "test_mse_z_K": 0.03432862110073782,
+      "test_mse_z_V": 0.03594221137043658,
+      "secs": 6.25
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Pinned-c-Attn",
+      "ppl": 37.84553128637251,
+      "L_quant": 1.4697622911514947,
+      "cal_attn_mse_K": 0.005956183014253232,
+      "cal_attn_mse_V": 0.008101076632253049,
+      "test_mse_z_K": 0.036345312011285894,
+      "test_mse_z_V": 0.03483094280980165,
+      "secs": 6.9
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 8.922635893860837,
+      "L_quant": 0.024840788741670398,
+      "cal_attn_mse_K": 0.0012192757726552372,
+      "cal_attn_mse_V": 0.0012974908495380078,
+      "test_mse_z_K": 0.006710089407688765,
+      "test_mse_z_V": 0.006701692124112957,
+      "secs": 6.16
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 9.108718359132903,
+      "L_quant": 0.04548139832437623,
+      "cal_attn_mse_K": 0.006964095404896398,
+      "cal_attn_mse_V": 0.001466015947850489,
+      "test_mse_z_K": 0.004919875455865016,
+      "test_mse_z_V": 0.004672249463705898,
+      "secs": 6.65
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "Riemann-TailMatched",
+      "ppl": 9.028341659284912,
+      "L_quant": 0.036618084650169844,
+      "cal_attn_mse_K": 0.000986052326046168,
+      "cal_attn_mse_V": 0.002844667560111702,
+      "test_mse_z_K": 0.006012911260929994,
+      "test_mse_z_V": 0.005587304173106397,
+      "secs": 6.15
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "Pinned-LM-MSE",
+      "ppl": 9.041236965604734,
+      "L_quant": 0.03804537952811686,
+      "cal_attn_mse_K": 0.0010097830063386937,
+      "cal_attn_mse_V": 0.0031716841397913718,
+      "test_mse_z_K": 0.005917941327896659,
+      "test_mse_z_V": 0.005431973184372678,
+      "secs": 6.76
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "Pinned-LM-Tail",
+      "ppl": 8.93729463971725,
+      "L_quant": 0.026482312388190214,
+      "cal_attn_mse_K": 0.0009780411764192347,
+      "cal_attn_mse_V": 0.0013390081864296615,
+      "test_mse_z_K": 0.00596438394191123,
+      "test_mse_z_V": 0.006629311046735556,
+      "secs": 6.21
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "Riemann-Attn-NN",
+      "ppl": 8.936179393972232,
+      "L_quant": 0.02635751899387153,
+      "cal_attn_mse_K": 0.0009111638070180561,
+      "cal_attn_mse_V": 0.0013309071826673364,
+      "test_mse_z_K": 0.0059655019983269825,
+      "test_mse_z_V": 0.0065699893403453405,
+      "secs": 6.71
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "KIVI-INT",
+      "ppl": 9.3154577474725,
+      "L_quant": 0.06792452575133823,
+      "cal_attn_mse_K": 0.0012192757726552372,
+      "cal_attn_mse_V": 0.0012974908495380078,
+      "test_mse_z_K": 0.00671003015041707,
+      "test_mse_z_V": 0.006701584040355455,
+      "secs": 6.43
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "LloydMax-Asym",
+      "ppl": 9.514441576299944,
+      "L_quant": 0.08906019225657764,
+      "cal_attn_mse_K": 0.006964095404896398,
+      "cal_attn_mse_V": 0.001466015947850489,
+      "test_mse_z_K": 0.004917907691681951,
+      "test_mse_z_V": 0.0046730055681918105,
+      "secs": 6.89
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "Pinned-LM-MSE",
+      "ppl": 9.461416940318841,
+      "L_quant": 0.08347153612860266,
+      "cal_attn_mse_K": 0.0010097830063386937,
+      "cal_attn_mse_V": 0.0031716841397913718,
+      "test_mse_z_K": 0.005920274253286253,
+      "test_mse_z_V": 0.005431511355305297,
+      "secs": 6.54
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "Pinned-LM-Tail",
+      "ppl": 9.3364167168772,
+      "L_quant": 0.07017191147831049,
+      "cal_attn_mse_K": 0.0009780411764192347,
+      "cal_attn_mse_V": 0.0013390081864296615,
+      "test_mse_z_K": 0.005963861005511717,
+      "test_mse_z_V": 0.006628814505650856,
+      "secs": 6.67
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "Riemann-Attn-NN",
+      "ppl": 9.287466856886452,
+      "L_quant": 0.06491522347173367,
+      "cal_attn_mse_K": 0.0009111638070180561,
+      "cal_attn_mse_V": 0.0013309071826673364,
+      "test_mse_z_K": 0.00596643378897473,
+      "test_mse_z_V": 0.0065694687701680875,
+      "secs": 6.72
+    }
+  ],
+  "xdomain": [
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 16,
+      "R": 128,
+      "method": "FP16",
+      "ppl": 5.5860078381060125,
+      "L_quant": 0.0
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 6.7083314748762835,
+      "L_quant": 0.18308538690769047
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 7.282730898644914,
+      "L_quant": 0.2652410446159101
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "Riemann-NN",
+      "ppl": 6.450706737383869,
+      "L_quant": 0.1439248258008509
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-MSE",
+      "ppl": 6.486465929265509,
+      "L_quant": 0.1494529707627979
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-Attn",
+      "ppl": 6.517344035453329,
+      "L_quant": 0.15420206572907724
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 16,
+      "R": 128,
+      "method": "FP16",
+      "ppl": 13.727110593420427,
+      "L_quant": 0.0
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 16.66943307461163,
+      "L_quant": 0.19420393459136562
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 17.427842828494857,
+      "L_quant": 0.23869633701019755
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "Riemann-NN",
+      "ppl": 16.561153166285827,
+      "L_quant": 0.18768702930647468
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-MSE",
+      "ppl": 16.173954609388048,
+      "L_quant": 0.1640294554045077
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-Attn",
+      "ppl": 15.336710030914329,
+      "L_quant": 0.11087655011223786
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 3,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 13.924044605859718,
+      "L_quant": 0.014244420595984485
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 3,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 14.089651567648778,
+      "L_quant": 0.026067843680745183
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 3,
+      "R": 128,
+      "method": "Pinned-LM-Tail",
+      "ppl": 13.888299131140974,
+      "L_quant": 0.011673943635202588
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 3,
+      "R": 128,
+      "method": "Riemann-Attn-NN",
+      "ppl": 13.885668142612397,
+      "L_quant": 0.01148448647119613
+    }
+  ],
+  "needle": [
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.\nm . \"<|endoftext|>Human",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877. Remember it.<|endoftext|>Human: Please answer",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.<|endoftext|>Human: Write a",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266. Remember it.<|endoftext|>Human: Write a",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864. Remember it.<|endoftext|>Human: Write a",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 8192,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.<|endoftext|>Human: Please answer",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 8192,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.<|endoftext|>Human: Please answer",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 8192,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114. Remember it.<|endoftext|>Human: Please answer",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 8192,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.<|endoftext|>Human: Please write",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 8192,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.<|endoftext|>Human: Please answer",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.<|endoftext|>Human: = =",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877777777777",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.<|endoftext|>Human: = =",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266. Remember it.<|endoftext|>Human: Can you",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864. Remember it.<|endoftext|>Human: What is",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128.<|endoftext|>Human: = = = = =",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.<|endoftext|>Human: What is",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 4931.<|endoftext|>Human: = = = = = = =",
+      "correct": false
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.<|endoftext|>Human: What is",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897526. Remember it.<|endoftext|>Human: What is",
+      "correct": false
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634.<|endoftext|>Human: = = = = =",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877. Remember it.<|endoftext|>Human: The special",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602.<|endoftext|>Human: = = = = =",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 9792465935.\n\nWhat is the special",
+      "correct": false
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864.<|endoftext|>Human: Federer and Djok",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128.<|endoftext|>Human: I am a 2",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680.<|endoftext|>Human: The following article was originally",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " \" 493114 \" .<|endoftext|>Human: Human: I",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292.<|endoftext|>Human: I am writing a letter",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562.<|endoftext|>Human: I am trying to understand",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.<|endoftext|>Human: = =",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363777.<|endoftext|>Human:  = = = =",
+      "correct": false
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.<|endoftext|>Human: The text",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266. Remember it.<|endoftext|>Human: What is",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 1568. Remember it.<|endoftext|>Human: What is the special",
+      "correct": false
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128.<|endoftext|>Human: What is the answer to",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.<|endoftext|>Human: Write a",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " the fourth single from the album \"Black Gives Way to Blue\".<|endoftext|>Human:",
+      "correct": false
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.<|endoftext|>Human: \nWhat",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 8975. Remember it.<|endoftext|>Human: \n\nPlease answer the",
+      "correct": false
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.<|endoftext|>Human: = =",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877. Remember it.<|endoftext|>Human: What is",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 71802. Remember it.<|endoftext|>Human: 1.",
+      "correct": false
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 97926. Remember it.<|endoftext|>Human: = = =",
+      "correct": false
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156845. Remember it.<|endoftext|>Human: 1",
+      "correct": false
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128.<|endoftext|>Human: What is the answer for",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042080.<|endoftext|>Human: = = = = =",
+      "correct": false
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 49314.<|endoftext|>Human: 1. What is the",
+      "correct": false
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292.<|endoftext|>Human: = = = = =",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.<|endoftext|>Human: Write a",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.<|endoftext|>Human: = =",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877. Remember it.<|endoftext|>Human: What is",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.<|endoftext|>Human: 1",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266. Remember it, it's important.<|endoftext|>",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864.<|endoftext|>Human: Write a subject line for",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 3128.<|endoftext|>Human: What is the answer for the question",
+      "correct": false
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042608. Remember it.<|endoftext|>Human: = =",
+      "correct": false
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 4931.<|endoftext|>Human: 1. What is the name",
+      "correct": false
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292.<|endoftext|>Human: = = = = =",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 8192,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.<|endoftext|>The following is a",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.<|endoftext|>Human: Please answer",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.<|endoftext|>Human: Please provide",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114. Remember it.<|endoftext|>Human: Please answer",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.<|endoftext|>Human: Write a",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.<|endoftext|>Human: Please write",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\nYou are an AI assistant",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.<|endoftext|>Human: Please answer",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114. Remember it.<|endoftext|>Human: Please output",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.<|endoftext|>Human: Please write",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.<|endoftext|>Human: Please write",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\nYou are an AI assistant",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.<|endoftext|>Human: Please answer",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114.<|endoftext|>Human: Please output the first ",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.<|endoftext|>Human: Please write",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 8192,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562.<|endoftext|>Human: Please write a summary for",
+      "correct": true
+    }
+  ],
+  "system": {
+    "kv_elems_per_token": 18432,
+    "theoretical_kv_bytes_per_token": {
+      "FP16": 36864.0,
+      "KIVI_3bit_3.25b": 7488.0,
+      "KIVI_2bit_2.25b": 5184.0
+    },
+    "compression_ratio_vs_fp16": {
+      "KIVI_3bit_3.25b": 4.923,
+      "KIVI_2bit_2.25b": 7.111
+    },
+    "effective_bits_R128": {
+      "3bit_L2048": 4.0469,
+      "3bit_L4096": 3.6484,
+      "3bit_L8192": 3.4492,
+      "2bit_L2048": 3.1094,
+      "2bit_L4096": 2.6797,
+      "2bit_L8192": 2.4648
+    },
+    "decode_latency_ms_per_token": {
+      "prefill_len": 2048,
+      "gen_tokens": 64,
+      "FP16": 55.3,
+      "KIVI-INT-2bit": 49.014,
+      "Pinned-LUT-2bit": 52.356,
+      "Pinned-LUT-3bit": 49.271
+    }
+  },
+  "runtime_s": 823.99,
+  "max_memory_allocated_GB": 6.716,
+  "max_memory_reserved_GB": 6.891
+}

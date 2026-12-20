@@ -1,0 +1,579 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B",
+  "ppl_fp": 13.1914758521858,
+  "summary": [
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "best_fixed": "Clip-INT",
+      "ppl_fixed": 15.06716970898369,
+      "best_ours": "Riemann-TailMatched+1c",
+      "ppl_ours": 14.815686404774597,
+      "ppl_lloyd": 14.95055420552626,
+      "recovered_pct": 12.660407156758222
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "best_fixed": "Clip-INT",
+      "ppl_fixed": 30.297885258238207,
+      "best_ours": "Riemann-TailMatched",
+      "ppl_ours": 23.43226743857065,
+      "ppl_lloyd": 24.777404059350495,
+      "recovered_pct": 30.903392739776894
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "best_fixed": "NF4+clip",
+      "ppl_fixed": 18.219365469128697,
+      "best_ours": "Lorentz-Rapidity+1c",
+      "ppl_ours": 16.514090616795638,
+      "ppl_lloyd": 18.495257337613307,
+      "recovered_pct": 30.432563192401624
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "best_fixed": "NF3+clip",
+      "ppl_fixed": 322.4178399610677,
+      "best_ours": "U-Compand+1c",
+      "ppl_ours": 767.2849212009291,
+      "ppl_lloyd": 2409.002205830564,
+      "recovered_pct": -27.125613013755014
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "best_fixed": "Uniform-INT",
+      "ppl_fixed": 14.403752690639164,
+      "best_ours": "Riemann-TailMatched",
+      "ppl_ours": 14.236721904624478,
+      "ppl_lloyd": 14.268836796668001,
+      "recovered_pct": 13.267033012478485
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "best_fixed": "NF3+clip",
+      "ppl_fixed": 21.747295607603565,
+      "best_ours": "Riemann-TailMatched+1c",
+      "ppl_ours": 19.29527520297437,
+      "ppl_lloyd": 19.711078816501463,
+      "recovered_pct": 23.929728207871943
+    }
+  ],
+  "rows": [
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "Uniform-INT",
+      "ppl": 15.137150749316959,
+      "L_quant": 0.13758118450641632
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "Clip-INT",
+      "ppl": 15.06716970898369,
+      "L_quant": 0.1329473331570625
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "FP4-E2M1+clip",
+      "ppl": 17.84876161845695,
+      "L_quant": 0.3023632764816284
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "NF4+clip",
+      "ppl": 15.964589382863327,
+      "L_quant": 0.19080225378274915
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "LloydMax+clip",
+      "ppl": 14.95055420552626,
+      "L_quant": 0.1251775175333023
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "U-Compand",
+      "ppl": 15.613931933209866,
+      "L_quant": 0.16859273612499237
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "U-Compand+1c",
+      "ppl": 14.929210919974723,
+      "L_quant": 0.12374890595674513
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "Lorentz-Rapidity",
+      "ppl": 16.579892379260837,
+      "L_quant": 0.22861980646848687
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "Lorentz-Rapidity+1c",
+      "ppl": 15.326028343288542,
+      "L_quant": 0.1499817296862601
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "Riemann-TailMatched",
+      "ppl": 14.83423083750609,
+      "L_quant": 0.11736655235290527
+    },
+    {
+      "track": "KV",
+      "bits": 4,
+      "rot": "none",
+      "method": "Riemann-TailMatched+1c",
+      "ppl": 14.815686404774597,
+      "L_quant": 0.11611565947532657
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "Uniform-INT",
+      "ppl": 31.058724063337802,
+      "L_quant": 0.8563088849186897
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "Clip-INT",
+      "ppl": 30.297885258238207,
+      "L_quant": 0.8315070644021033
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "NF3+clip",
+      "ppl": 82.98213839430848,
+      "L_quant": 1.8390545323491096
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "LloydMax+clip",
+      "ppl": 24.777404059350495,
+      "L_quant": 0.6303612589836121
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "U-Compand",
+      "ppl": 86.48279242488348,
+      "L_quant": 1.880374610424042
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "U-Compand+1c",
+      "ppl": 39.32809238394372,
+      "L_quant": 1.0923682302236557
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "Lorentz-Rapidity",
+      "ppl": 39.28041518906288,
+      "L_quant": 1.0911552011966705
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "Lorentz-Rapidity+1c",
+      "ppl": 27.30551131144434,
+      "L_quant": 0.7275177091360091
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "Riemann-TailMatched",
+      "ppl": 23.43226743857065,
+      "L_quant": 0.5745431706309317
+    },
+    {
+      "track": "KV",
+      "bits": 3,
+      "rot": "none",
+      "method": "Riemann-TailMatched+1c",
+      "ppl": 23.64943330535302,
+      "L_quant": 0.5837683007121086
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "Uniform-INT",
+      "ppl": 1190.3131348959366,
+      "L_quant": 4.50240083783865
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "Clip-INT",
+      "ppl": 4420.521712086048,
+      "L_quant": 5.814442150294781
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "FP4-E2M1+clip",
+      "ppl": 18.312290669670773,
+      "L_quant": 0.32800160348415386
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "NF4+clip",
+      "ppl": 18.219365469128697,
+      "L_quant": 0.3229142129421234
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "LloydMax+clip",
+      "ppl": 18.495257337613307,
+      "L_quant": 0.3379434868693352
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "U-Compand",
+      "ppl": 20.171741374824105,
+      "L_quant": 0.4247118309140206
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "U-Compand+1c",
+      "ppl": 16.562197287134804,
+      "L_quant": 0.22755197435617447
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "Lorentz-Rapidity",
+      "ppl": 19.059381898455843,
+      "L_quant": 0.36798861622810375
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "Lorentz-Rapidity+1c",
+      "ppl": 16.514090616795638,
+      "L_quant": 0.22464314103126537
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "Riemann-TailMatched",
+      "ppl": 28.863715185454183,
+      "L_quant": 0.7830144241452217
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "none",
+      "method": "Riemann-TailMatched+1c",
+      "ppl": 19.419587587317324,
+      "L_quant": 0.38671137392520916
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "Uniform-INT",
+      "ppl": 155969.20798186905,
+      "L_quant": 9.377843029797077
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "Clip-INT",
+      "ppl": 183393.71650697725,
+      "L_quant": 9.539819724857807
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "NF3+clip",
+      "ppl": 322.4178399610677,
+      "L_quant": 3.196277491748333
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "LloydMax+clip",
+      "ppl": 2409.002205830564,
+      "L_quant": 5.207397066056728
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "U-Compand",
+      "ppl": 2244.4007876318974,
+      "L_quant": 5.136623002588749
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "U-Compand+1c",
+      "ppl": 767.2849212009291,
+      "L_quant": 4.063287355005741
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "Lorentz-Rapidity",
+      "ppl": 3814.4357955287455,
+      "L_quant": 5.666977189481258
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "Lorentz-Rapidity+1c",
+      "ppl": 837.5881957437496,
+      "L_quant": 4.150955714285374
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "Riemann-TailMatched",
+      "ppl": 6033.767825107781,
+      "L_quant": 6.125556088984013
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "none",
+      "method": "Riemann-TailMatched+1c",
+      "ppl": 2348.48559953671,
+      "L_quant": 5.181955121457577
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "Uniform-INT",
+      "ppl": 14.403752690639164,
+      "L_quant": 0.08791792392730717
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "Clip-INT",
+      "ppl": 14.412238866603639,
+      "L_quant": 0.08850691467523582
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "FP4-E2M1+clip",
+      "ppl": 15.08163349400401,
+      "L_quant": 0.133906826376915
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "NF4+clip",
+      "ppl": 14.49863294903592,
+      "L_quant": 0.09448351338505744
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "LloydMax+clip",
+      "ppl": 14.268836796668001,
+      "L_quant": 0.07850706204771991
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "U-Compand",
+      "ppl": 14.609158559619674,
+      "L_quant": 0.10207777842879298
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "U-Compand+1c",
+      "ppl": 14.254091042591025,
+      "L_quant": 0.07747310400009166
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "Lorentz-Rapidity",
+      "ppl": 14.308126449994354,
+      "L_quant": 0.08125680685043346
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "Lorentz-Rapidity+1c",
+      "ppl": 14.315961418813538,
+      "L_quant": 0.08180424571037295
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "Riemann-TailMatched",
+      "ppl": 14.236721904624478,
+      "L_quant": 0.0762538239359856
+    },
+    {
+      "track": "ACT",
+      "bits": 4,
+      "rot": "H",
+      "method": "Riemann-TailMatched+1c",
+      "ppl": 14.241861641764121,
+      "L_quant": 0.07661477848887442
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "Uniform-INT",
+      "ppl": 22.888388412803344,
+      "L_quant": 0.5510588735342026
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "Clip-INT",
+      "ppl": 23.30875295900862,
+      "L_quant": 0.5692581012845039
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "NF3+clip",
+      "ppl": 21.747295607603565,
+      "L_quant": 0.49991855770349514
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "LloydMax+clip",
+      "ppl": 19.711078816501463,
+      "L_quant": 0.4016100019216537
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "U-Compand",
+      "ppl": 24.219842652471947,
+      "L_quant": 0.6076013892889023
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "U-Compand+1c",
+      "ppl": 19.979923250899606,
+      "L_quant": 0.4151570796966552
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "Lorentz-Rapidity",
+      "ppl": 22.242671467793016,
+      "L_quant": 0.522441729903221
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "Lorentz-Rapidity+1c",
+      "ppl": 20.032766831210317,
+      "L_quant": 0.4177984222769737
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "Riemann-TailMatched",
+      "ppl": 19.591620178150464,
+      "L_quant": 0.3955310806632042
+    },
+    {
+      "track": "ACT",
+      "bits": 3,
+      "rot": "H",
+      "method": "Riemann-TailMatched+1c",
+      "ppl": 19.29527520297437,
+      "L_quant": 0.38028940558433527
+    }
+  ],
+  "runtime_s": 3542.9498460292816
+}
