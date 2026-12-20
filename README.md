@@ -1,23 +1,87 @@
-# Endpoint-Preserving Quantization for 2–3-Bit KV Caches (v2)
+# Endpoint-Preserving Quantization for 2–3-Bit KV Caches (v3)
 
-Reproducible code, Kaggle notebooks, and raw result logs for **v2** of
+Reproducible code, Kaggle notebooks, and raw result logs for **v3** of
 *Endpoint-Preserving Quantization for 2–3-Bit KV Caches* (Meng Xie, December 2026).
 
 Code archive (v1 release): [Zenodo DOI 10.5281/zenodo.25456054](https://doi.org/10.5281/zenodo.25456054)
 
-v2 extends the v1 evaluation (`Qwen/Qwen2.5-3B`) to three additional models covering grouped-query
-attention (GQA) and multi-head attention (MHA):
+v2 extended the v1 evaluation (`Qwen/Qwen2.5-3B`) to additional models covering grouped-query
+attention (GQA) and multi-head attention (MHA). v3 adds `mistralai/Mistral-Nemo-Base-2407`
+(12.25B parameters, Mistral GQA 4x), a third model family:
 
 | Model | Attention | Layers | Q heads | KV heads | Head dim | Precision | Platform |
 |---|---|---|---|---|---|---|---|
 | `Qwen/Qwen2.5-0.5B` | GQA (7x) | 24 | 14 | 2 | 64 | FP32 | CPU |
+| `Qwen/Qwen2.5-3B` | GQA (8x) | 36 | 16 | 2 | 128 | FP16 | GPU |
 | `EleutherAI/pythia-1.4b` | MHA | 24 | 16 | 16 | 128 | FP16 | Kaggle T4 x2 |
 | `Qwen/Qwen2.5-7B` | GQA (7x) | 28 | 28 | 4 | 128 | FP16 | Kaggle T4 x2 |
+| `mistralai/Mistral-Nemo-Base-2407` | GQA (4x) | 40 | 32 | 8 | 128 | FP16 | Kaggle T4 x2 |
 
 All codebooks are calibrated on WikiText-2 `train` only. The KV layout follows KIVI
 (per-channel keys, per-token values, group size `G=128`, with the most recent `R` tokens kept in FP16
 unless stated otherwise). `L_quant = PPL_q - PPL_fp`; "reduction vs KIVI" denotes
 `1 - L_quant(method) / L_quant(KIVI)`, i.e. the fraction of the KIVI quantization loss removed.
+
+## v3 Key Results: `mistralai/Mistral-Nemo-Base-2407` (12.25B, FP16, 4 x 2048 tokens)
+
+The FP16 weights (24,495,564,800 bytes) are split across two T4 GPUs with `device_map="auto"`.
+The full run took 1367.9 s.
+
+### 2-bit, WikiText-2 test
+
+| Method | `R=128` PPL | `R=128` reduction vs KIVI | `R=0` PPL | `R=0` reduction vs KIVI |
+|---|---|---|---|---|
+| FP16 | 6.4016 | — | 6.4016 | — |
+| KIVI-INT | 7.2531 | +0.0% | 9.3781 | +0.0% |
+| LloydMax-Asym (unpinned) | 7.6669 | -48.6% | **8.5629** | +27.4% |
+| Riemann-TailMatched | 7.2886 | -4.2% | 8.9480 | +14.5% |
+| Riemann-NN | 7.1581 | +11.2% | 9.0483 | +11.1% |
+| Pinned-c-MSE | 7.1561 | +11.4% | 8.9875 | +13.1% |
+| Pinned-c-Tail | **7.1521** | +11.9% | 8.9863 | +13.2% |
+| Pinned-c-Attn | 7.3131 | -7.0% | 10.1718 | -26.7% |
+
+At 2-bit, the calibrated inner levels are `c_K = 0.27`, `c_V = 0.25` for `Pinned-c-MSE`
+and `c_K = 0.27`, `c_V = 0.26` for `Pinned-c-Tail`. `Pinned-c-Attn` selects `c_K = 0.10`, `c_V = 0.26`
+from the grid `linspace(0.05, 0.95, 91)` and is worse than KIVI-INT on WikiText-2 test at both
+`R=128` and `R=0`, whereas the MSE-calibrated endpoint-preserving codebooks remain better than KIVI-INT.
+As on `Qwen2.5-7B`, the unpinned `LloydMax-Asym` codebook is worse than KIVI-INT at 2-bit `R=128`
+but better than every endpoint-preserving variant at 2-bit `R=0`.
+
+### 3-bit, WikiText-2 test
+
+| Method | `R=128` PPL | `R=128` reduction vs KIVI | `R=0` PPL | `R=0` reduction vs KIVI |
+|---|---|---|---|---|
+| FP16 | 6.4016 | — | 6.4016 | — |
+| KIVI-INT | 6.5118 | +0.0% | 6.6911 | +0.0% |
+| LloydMax-Asym (unpinned) | 6.6673 | -141.1% | 6.7494 | -20.1% |
+| Riemann-TailMatched | **6.4965** | +13.9% | not evaluated | — |
+| Pinned-LM-MSE | 6.5105 | +1.2% | **6.6611** | +10.4% |
+| Pinned-LM-Tail | 6.5230 | -10.1% | 6.6916 | -0.2% |
+| Riemann-Attn-NN | 6.5247 | -11.7% | 6.6686 | +7.8% |
+
+As on `Qwen2.5-7B`, 3-bit KIVI-INT is already close to FP16 at `R=128` (6.5118 vs 6.4016), so the
+absolute differences among methods are small.
+
+### Cross-dataset evaluation (`R=128`)
+
+| Dataset | Bits | FP16 | KIVI-INT | LloydMax-Asym | Best endpoint-preserving | Other endpoint-preserving |
+|---|---|---|---|---|---|---|
+| WikiText-2 valid | 2 | 4.1775 | 4.5648 | 4.6787 | **4.5230** (`Riemann-NN`) | 4.5359 (`Pinned-c-MSE`); 4.6539 (`Pinned-c-Attn`) |
+| C4 validation | 2 | 10.0846 | 10.9973 | **10.8799** | 10.9060 (`Pinned-c-MSE`) | 10.9258 (`Pinned-c-Attn`); 10.9675 (`Riemann-NN`) |
+| C4 validation | 3 | 10.0846 | **10.2191** | 10.2388 | 10.2205 (`Riemann-Attn-NN`) | 10.2263 (`Pinned-LM-Tail`) |
+
+On C4 validation at 2-bit, all three endpoint-preserving variants improve on KIVI-INT
+(`Pinned-c-MSE` +10.0%, `Pinned-c-Attn` +7.8%, `Riemann-NN` +3.3%), but the unpinned `LloydMax-Asym`
+codebook is slightly better still (10.8799, +12.9%). On C4 validation at 3-bit, KIVI-INT remains best.
+
+### Retrieval and system metrics
+
+- Needle-in-a-Haystack passkey exact match at `L=2048` and `L=4096`: 5/5 for FP16, KIVI-INT,
+  `LloydMax-Asym`, `Riemann-NN`, `Pinned-c-Attn`, and `Pinned-c-Tail` at 2-bit, and for KIVI-INT,
+  `Pinned-LM-Tail`, and `Riemann-Attn-NN` at 3-bit (`L=4096`).
+- Theoretical KV memory: FP16 163,840 B/token; 2-bit 23,040 B/token (7.11x); 3-bit 33,280 B/token (4.92x).
+- Decode latency (prefill 2048, 64 generated tokens): FP16 143.36 ms/token, KIVI-INT 2-bit 143.28 ms/token,
+  Pinned-LUT 2-bit 143.31 ms/token (+0.03 ms/token vs KIVI-INT), Pinned-LUT 3-bit 143.35 ms/token.
 
 ## v2 Key Results
 
@@ -110,7 +174,8 @@ endpoint-preserving variant. The consistent gains are observed for `R=128`.
 │   └── colab_stage2_pythia14b.py          # Stage 2 pythia-1.4b cross-architecture protocol (Colab version)
 ├── notebooks/
 │   ├── kaggle_stage2_pythia14b.ipynb      # Stage 2: pythia-1.4b (MHA) on Kaggle GPU T4 x2, incl. 5-seed stability
-│   └── kaggle_stage3_qwen7b.ipynb         # Stage 3: Qwen2.5-7B (GQA) on Kaggle GPU T4 x2 (device_map="auto")
+│   ├── kaggle_stage3_qwen7b.ipynb         # Stage 3: Qwen2.5-7B (GQA) on Kaggle GPU T4 x2 (device_map="auto")
+│   └── kaggle_stage4_12b.ipynb            # Stage 4: Mistral-Nemo-Base-2407 (12.25B, GQA 4x) on Kaggle GPU T4 x2 (device_map="auto")
 └── results/
     ├── stage0b_fair_results.json          # Raw Stage 0b metrics (Qwen2.5-0.5B)
     ├── stage1_3b_kivi_results.json        # Raw Stage 1 metrics (Qwen2.5-3B)
@@ -119,7 +184,9 @@ endpoint-preserving variant. The consistent gains are observed for `R=128`.
     ├── stage2_pythia14b_results.json      # Stage 2 raw metrics (pythia-1.4b)
     ├── stage2_pythia14b_results.md        # Stage 2 tables (pythia-1.4b)
     ├── stage3_qwen7b_results.json         # Stage 3 raw metrics (Qwen2.5-7B)
-    └── stage3_qwen7b_results.md           # Stage 3 tables (Qwen2.5-7B)
+    ├── stage3_qwen7b_results.md           # Stage 3 tables (Qwen2.5-7B)
+    ├── stage4_mistral_nemo_12b_results.json  # Stage 4 raw metrics (Mistral-Nemo-Base-2407)
+    └── stage4_mistral_nemo_12b_results.md    # Stage 4 tables (Mistral-Nemo-Base-2407)
 ```
 
 ## Quick Start
@@ -159,6 +226,10 @@ python3 scripts/colab_stage2_pythia14b.py           # full pythia-1.4b on GPU
 
 7. Reproduce v2 **Stage 3** (`Qwen/Qwen2.5-7B`, FP16): import `notebooks/kaggle_stage3_qwen7b.ipynb` into
 Kaggle with Accelerator = GPU T4 x2 and Internet = ON, then run all cells. The FP16 weights (~15.2 GB)
+are split across both T4 GPUs with `device_map="auto"`.
+
+8. Reproduce v3 **Stage 4** (`mistralai/Mistral-Nemo-Base-2407`, FP16): import `notebooks/kaggle_stage4_12b.ipynb` into
+Kaggle with Accelerator = GPU T4 x2 and Internet = ON, then run all cells. The FP16 weights (~24.5 GB)
 are split across both T4 GPUs with `device_map="auto"`.
 
 ## License
