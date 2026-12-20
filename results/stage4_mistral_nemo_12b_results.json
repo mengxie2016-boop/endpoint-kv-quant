@@ -1,0 +1,1789 @@
+{
+  "model": "mistralai/Mistral-Nemo-Base-2407",
+  "dtype": "torch.float16",
+  "smoke": false,
+  "platform": "Kaggle GPU T4 x2",
+  "n_gpus": 2,
+  "input_device": "cuda:0",
+  "hf_device_map": {
+    "model.embed_tokens": "0",
+    "model.layers.0": "0",
+    "model.layers.1": "0",
+    "model.layers.2": "0",
+    "model.layers.3": "0",
+    "model.layers.4": "0",
+    "model.layers.5": "0",
+    "model.layers.6": "0",
+    "model.layers.7": "0",
+    "model.layers.8": "0",
+    "model.layers.9": "0",
+    "model.layers.10": "0",
+    "model.layers.11": "0",
+    "model.layers.12": "0",
+    "model.layers.13": "0",
+    "model.layers.14": "0",
+    "model.layers.15": "0",
+    "model.layers.16": "0",
+    "model.layers.17": "0",
+    "model.layers.18": "0",
+    "model.layers.19": "0",
+    "model.layers.20": "1",
+    "model.layers.21": "1",
+    "model.layers.22": "1",
+    "model.layers.23": "1",
+    "model.layers.24": "1",
+    "model.layers.25": "1",
+    "model.layers.26": "1",
+    "model.layers.27": "1",
+    "model.layers.28": "1",
+    "model.layers.29": "1",
+    "model.layers.30": "1",
+    "model.layers.31": "1",
+    "model.layers.32": "1",
+    "model.layers.33": "1",
+    "model.layers.34": "1",
+    "model.layers.35": "1",
+    "model.layers.36": "1",
+    "model.layers.37": "1",
+    "model.layers.38": "1",
+    "model.layers.39": "1",
+    "model.norm": "1",
+    "model.rotary_emb": "1",
+    "lm_head": "1"
+  },
+  "gpu_names": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "G": 128,
+  "R": 128,
+  "seq": 2048,
+  "n_test_seq": 4,
+  "num_layers": 40,
+  "num_q_heads": 32,
+  "num_kv_heads": 8,
+  "head_dim": 128,
+  "num_parameters": 12247782400,
+  "weight_bytes": 24495564800,
+  "cpu_or_disk_offloaded": {},
+  "max_position_embeddings": 131072,
+  "needle_lengths": [
+    2048,
+    4096
+  ],
+  "max_memory": {
+    "0": "13.5GiB",
+    "1": "13.5GiB"
+  },
+  "ppl_fp16_streaming": 6.401563046326478,
+  "calibration": {
+    "2bit/KIVI-INT": {
+      "K": {
+        "c": 0.3333333333333333,
+        "cal_mse_z": 0.037067872219545314,
+        "cal_attn_mse": 0.008804634053072155,
+        "levels": [
+          -1.0,
+          -0.333333,
+          0.333333,
+          1.0
+        ],
+        "thr": [
+          -0.666667,
+          -0.0,
+          0.666667
+        ]
+      },
+      "V": {
+        "c": 0.3333333333333333,
+        "cal_mse_z": 0.0366816409956583,
+        "cal_attn_mse": 0.008266314914900855,
+        "levels": [
+          -1.0,
+          -0.333333,
+          0.333333,
+          1.0
+        ],
+        "thr": [
+          -0.666667,
+          -0.0,
+          0.666667
+        ]
+      }
+    },
+    "2bit/LloydMax-Asym": {
+      "K": {
+        "cal_mse_z": 0.018335757943159725,
+        "cal_attn_mse": 0.019410560458420417,
+        "levels": [
+          -0.626038,
+          -0.188686,
+          0.191914,
+          0.628575
+        ],
+        "thr": [
+          -0.407362,
+          0.001614,
+          0.410244
+        ]
+      },
+      "V": {
+        "cal_mse_z": 0.017450222561792742,
+        "cal_attn_mse": 0.005069820313697922,
+        "levels": [
+          -0.598517,
+          -0.176187,
+          0.180654,
+          0.595637
+        ],
+        "thr": [
+          -0.387352,
+          0.002234,
+          0.388146
+        ]
+      }
+    },
+    "2bit/Riemann-TailMatched": {
+      "K": {
+        "a": 0.2142800849996563,
+        "b": 2.0264303415708893,
+        "c": 0.2811171204050028,
+        "cal_mse_z": 0.03447831420418266,
+        "cal_attn_mse": 0.007552500899067856,
+        "levels": [
+          -1.0,
+          -0.281117,
+          0.281117,
+          1.0
+        ],
+        "thr": [
+          -0.611026,
+          -0.0,
+          0.611026
+        ]
+      },
+      "V": {
+        "a": 0.044265875848460055,
+        "b": 1.2493189647856542,
+        "c": 0.2679507474969175,
+        "cal_mse_z": 0.03230031654218297,
+        "cal_attn_mse": 0.00634457861546404,
+        "levels": [
+          -1.0,
+          -0.267951,
+          0.267951,
+          1.0
+        ],
+        "thr": [
+          -0.59648,
+          -0.0,
+          0.59648
+        ]
+      }
+    },
+    "2bit/Riemann-NN": {
+      "K": {
+        "a": 0.2142800849996563,
+        "b": 2.0264303415708893,
+        "c": 0.2811171204050028,
+        "cal_mse_z": 0.034045616539237857,
+        "cal_attn_mse": 0.006659189662798326,
+        "levels": [
+          -1.0,
+          -0.281117,
+          0.281117,
+          1.0
+        ],
+        "thr": [
+          -0.640559,
+          0.0,
+          0.640559
+        ]
+      },
+      "V": {
+        "a": 0.044265875848460055,
+        "b": 1.2493189647856542,
+        "c": 0.2679507474969175,
+        "cal_mse_z": 0.03168534157134108,
+        "cal_attn_mse": 0.006558072886567364,
+        "levels": [
+          -1.0,
+          -0.267951,
+          0.267951,
+          1.0
+        ],
+        "thr": [
+          -0.633975,
+          0.0,
+          0.633975
+        ]
+      }
+    },
+    "2bit/Pinned-c-MSE": {
+      "K": {
+        "c": 0.27,
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.03393049342611121,
+        "cal_attn_mse": 0.006712360085216436,
+        "levels": [
+          -1.0,
+          -0.27,
+          0.27,
+          1.0
+        ],
+        "thr": [
+          -0.635,
+          0.0,
+          0.635
+        ]
+      },
+      "V": {
+        "c": 0.25,
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.03151166354536472,
+        "cal_attn_mse": 0.006546587487756976,
+        "levels": [
+          -1.0,
+          -0.25,
+          0.25,
+          1.0
+        ],
+        "thr": [
+          -0.625,
+          0.0,
+          0.625
+        ]
+      }
+    },
+    "2bit/Pinned-c-Tail": {
+      "K": {
+        "c": 0.27,
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.03393049342611121,
+        "cal_attn_mse": 0.006712360085216436,
+        "levels": [
+          -1.0,
+          -0.27,
+          0.27,
+          1.0
+        ],
+        "thr": [
+          -0.635,
+          0.0,
+          0.635
+        ]
+      },
+      "V": {
+        "c": 0.26,
+        "lam": 0.25,
+        "q": 2,
+        "cal_mse_z": 0.03154564539091935,
+        "cal_attn_mse": 0.006502864495056808,
+        "levels": [
+          -1.0,
+          -0.26,
+          0.26,
+          1.0
+        ],
+        "thr": [
+          -0.63,
+          0.0,
+          0.63
+        ]
+      }
+    },
+    "2bit/Pinned-c-Attn": {
+      "K": {
+        "c": 0.1,
+        "cal_mse_z": 0.05353977501070345,
+        "cal_attn_mse": 0.005397682049267161,
+        "levels": [
+          -1.0,
+          -0.1,
+          0.1,
+          1.0
+        ],
+        "thr": [
+          -0.55,
+          0.0,
+          0.55
+        ]
+      },
+      "V": {
+        "c": 0.26,
+        "cal_mse_z": 0.03154564539091935,
+        "cal_attn_mse": 0.006502864495056808,
+        "levels": [
+          -1.0,
+          -0.26,
+          0.26,
+          1.0
+        ],
+        "thr": [
+          -0.63,
+          0.0,
+          0.63
+        ]
+      }
+    },
+    "3bit/KIVI-INT": {
+      "K": {
+        "cal_mse_z": 0.006716763686518224,
+        "cal_attn_mse": 0.0007839448750418162,
+        "levels": [
+          -1.0,
+          -0.714286,
+          -0.428571,
+          -0.142857,
+          0.142857,
+          0.428571,
+          0.714286,
+          1.0
+        ],
+        "thr": [
+          -0.857143,
+          -0.571429,
+          -0.285714,
+          -0.0,
+          0.285714,
+          0.571429,
+          0.857143
+        ]
+      },
+      "V": {
+        "cal_mse_z": 0.006710936231624325,
+        "cal_attn_mse": 0.0007815503099900903,
+        "levels": [
+          -1.0,
+          -0.714286,
+          -0.428571,
+          -0.142857,
+          0.142857,
+          0.428571,
+          0.714286,
+          1.0
+        ],
+        "thr": [
+          -0.857143,
+          -0.571429,
+          -0.285714,
+          -0.0,
+          0.285714,
+          0.571429,
+          0.857143
+        ]
+      }
+    },
+    "3bit/LloydMax-Asym": {
+      "K": {
+        "cal_mse_z": 0.004881098374929178,
+        "cal_attn_mse": 0.0034723350529978583,
+        "levels": [
+          -0.830679,
+          -0.537852,
+          -0.30531,
+          -0.098338,
+          0.099304,
+          0.30446,
+          0.535812,
+          0.82778
+        ],
+        "thr": [
+          -0.684266,
+          -0.421581,
+          -0.201824,
+          0.000483,
+          0.201882,
+          0.420136,
+          0.681796
+        ]
+      },
+      "V": {
+        "cal_mse_z": 0.004658180483785092,
+        "cal_attn_mse": 0.0007687777437297427,
+        "levels": [
+          -0.831155,
+          -0.519762,
+          -0.292018,
+          -0.092968,
+          0.095648,
+          0.291156,
+          0.515902,
+          0.824322
+        ],
+        "thr": [
+          -0.675458,
+          -0.40589,
+          -0.192493,
+          0.00134,
+          0.193402,
+          0.403529,
+          0.670112
+        ]
+      }
+    },
+    "3bit/Riemann-TailMatched": {
+      "K": {
+        "a": 2.279486209975627,
+        "b": 4.06443234134008,
+        "cal_mse_z": 0.005966422924705996,
+        "cal_attn_mse": 0.0009752541775926252,
+        "levels": [
+          -1.0,
+          -0.634808,
+          -0.343855,
+          -0.104709,
+          0.104709,
+          0.343855,
+          0.634808,
+          1.0
+        ],
+        "thr": [
+          -0.806218,
+          -0.481717,
+          -0.218819,
+          -0.0,
+          0.218819,
+          0.481717,
+          0.806218
+        ]
+      },
+      "V": {
+        "a": 8.28060574001736,
+        "b": 9.89410612318251,
+        "cal_mse_z": 0.00558963733743327,
+        "cal_attn_mse": 0.0008638410632049917,
+        "levels": [
+          -1.0,
+          -0.613726,
+          -0.32608,
+          -0.098156,
+          0.098156,
+          0.32608,
+          0.613726,
+          1.0
+        ],
+        "thr": [
+          -0.79075,
+          -0.460663,
+          -0.206164,
+          -0.0,
+          0.206164,
+          0.460663,
+          0.79075
+        ]
+      }
+    },
+    "3bit/Pinned-LM-MSE": {
+      "K": {
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.005871207613645141,
+        "cal_attn_mse": 0.0010443819754435424,
+        "levels": [
+          -1.0,
+          -0.616473,
+          -0.344835,
+          -0.110711,
+          0.110775,
+          0.342792,
+          0.614598,
+          1.0
+        ],
+        "thr": [
+          -0.808237,
+          -0.480654,
+          -0.227773,
+          3.2e-05,
+          0.226783,
+          0.478695,
+          0.807299
+        ]
+      },
+      "V": {
+        "lam": 0.0,
+        "q": 2,
+        "cal_mse_z": 0.00545173719268291,
+        "cal_attn_mse": 0.0009088337137465411,
+        "levels": [
+          -1.0,
+          -0.587674,
+          -0.322644,
+          -0.100425,
+          0.108368,
+          0.327423,
+          0.589046,
+          1.0
+        ],
+        "thr": [
+          -0.793837,
+          -0.455159,
+          -0.211534,
+          0.003972,
+          0.217896,
+          0.458235,
+          0.794523
+        ]
+      }
+    },
+    "3bit/Pinned-LM-Tail": {
+      "K": {
+        "lam": 16.0,
+        "q": 8,
+        "cal_mse_z": 0.006728216107094096,
+        "cal_attn_mse": 0.0006873522470034477,
+        "levels": [
+          -1.0,
+          -0.731186,
+          -0.406234,
+          -0.128488,
+          0.131441,
+          0.407265,
+          0.731374,
+          1.0
+        ],
+        "thr": [
+          -0.865593,
+          -0.56871,
+          -0.267361,
+          0.001476,
+          0.269353,
+          0.56932,
+          0.865687
+        ]
+      },
+      "V": {
+        "lam": 16.0,
+        "q": 8,
+        "cal_mse_z": 0.00620153345188962,
+        "cal_attn_mse": 0.0007508541791499587,
+        "levels": [
+          -1.0,
+          -0.704734,
+          -0.378889,
+          -0.117734,
+          0.123825,
+          0.380979,
+          0.702002,
+          1.0
+        ],
+        "thr": [
+          -0.852367,
+          -0.541811,
+          -0.248311,
+          0.003045,
+          0.252402,
+          0.541491,
+          0.851001
+        ]
+      }
+    },
+    "3bit/Riemann-Attn-NN": {
+      "K": {
+        "lam": 4.0,
+        "q": 4,
+        "a": 0.23296730171474256,
+        "b": 3.6296326024990484,
+        "cal_mse_z": 0.0062088329576576945,
+        "cal_attn_mse": 0.0007313299003806802,
+        "levels": [
+          -1.0,
+          -0.682925,
+          -0.392202,
+          -0.125268,
+          0.125268,
+          0.392202,
+          0.682925,
+          1.0
+        ],
+        "thr": [
+          -0.841462,
+          -0.537563,
+          -0.258735,
+          0.0,
+          0.258735,
+          0.537563,
+          0.841462
+        ]
+      },
+      "V": {
+        "lam": 16.0,
+        "q": 8,
+        "a": 0.09059515893959479,
+        "b": 2.6706811188470905,
+        "cal_mse_z": 0.0059970663409443575,
+        "cal_attn_mse": 0.0007742586883665581,
+        "levels": [
+          -1.0,
+          -0.678007,
+          -0.386574,
+          -0.122584,
+          0.122584,
+          0.386574,
+          0.678007,
+          1.0
+        ],
+        "thr": [
+          -0.839004,
+          -0.53229,
+          -0.254579,
+          0.0,
+          0.254579,
+          0.53229,
+          0.839004
+        ]
+      }
+    }
+  },
+  "ppl": [
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 7.253082382394628,
+      "L_quant": 0.124884348169834,
+      "cal_attn_mse_K": 0.008804634053072155,
+      "cal_attn_mse_V": 0.008266314914900855,
+      "test_mse_z_K": 0.03694128241079549,
+      "test_mse_z_V": 0.036675044742102425,
+      "secs": 14.04
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 7.6669049743934625,
+      "L_quant": 0.18037082385866643,
+      "cal_attn_mse_K": 0.019410560458420417,
+      "cal_attn_mse_V": 0.005069820313697922,
+      "test_mse_z_K": 0.018366785619873552,
+      "test_mse_z_V": 0.01750416905153543,
+      "secs": 13.85
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Riemann-TailMatched",
+      "ppl": 7.288588914200836,
+      "L_quant": 0.1297677761671949,
+      "cal_attn_mse_K": 0.007552500899067856,
+      "cal_attn_mse_V": 0.00634457861546404,
+      "test_mse_z_K": 0.03439051664279153,
+      "test_mse_z_V": 0.032351201929462454,
+      "secs": 13.78
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Riemann-NN",
+      "ppl": 7.15811604150795,
+      "L_quant": 0.11170463711945769,
+      "cal_attn_mse_K": 0.006659189662798326,
+      "cal_attn_mse_V": 0.006558072886567364,
+      "test_mse_z_K": 0.03395027882264306,
+      "test_mse_z_V": 0.03173020421992987,
+      "secs": 13.87
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-MSE",
+      "ppl": 7.156134435614924,
+      "L_quant": 0.11142776535326206,
+      "cal_attn_mse_K": 0.006712360085216436,
+      "cal_attn_mse_V": 0.006546587487756976,
+      "test_mse_z_K": 0.03383138726465404,
+      "test_mse_z_V": 0.031564025726014126,
+      "secs": 13.89
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-Tail",
+      "ppl": 7.152124703383468,
+      "L_quant": 0.11086728733878506,
+      "cal_attn_mse_K": 0.006712360085216436,
+      "cal_attn_mse_V": 0.006502864495056808,
+      "test_mse_z_K": 0.033837860501371324,
+      "test_mse_z_V": 0.03159500657658403,
+      "secs": 13.92
+    },
+    {
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-Attn",
+      "ppl": 7.3130862900470675,
+      "L_quant": 0.13312319922488425,
+      "cal_attn_mse_K": 0.005397682049267161,
+      "cal_attn_mse_V": 0.006502864495056808,
+      "test_mse_z_K": 0.05354821308981627,
+      "test_mse_z_V": 0.03159703030250967,
+      "secs": 13.82
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "KIVI-INT",
+      "ppl": 9.378093695174192,
+      "L_quant": 0.381834325036467,
+      "cal_attn_mse_K": 0.008804634053072155,
+      "cal_attn_mse_V": 0.008266314914900855,
+      "test_mse_z_K": 0.036927181491046214,
+      "test_mse_z_V": 0.036667371410294435,
+      "secs": 13.86
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "LloydMax-Asym",
+      "ppl": 8.562913504802864,
+      "L_quant": 0.29089830841819186,
+      "cal_attn_mse_K": 0.019410560458420417,
+      "cal_attn_mse_V": 0.005069820313697922,
+      "test_mse_z_K": 0.01837936178999371,
+      "test_mse_z_V": 0.017502093357325065,
+      "secs": 13.88
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Riemann-TailMatched",
+      "ppl": 8.947964759388446,
+      "L_quant": 0.334883918705719,
+      "cal_attn_mse_K": 0.007552500899067856,
+      "cal_attn_mse_V": 0.00634457861546404,
+      "test_mse_z_K": 0.03436568374600028,
+      "test_mse_z_V": 0.032366399148304484,
+      "secs": 13.9
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Riemann-NN",
+      "ppl": 9.048265420866153,
+      "L_quant": 0.34603088660305936,
+      "cal_attn_mse_K": 0.006659189662798326,
+      "cal_attn_mse_V": 0.006558072886567364,
+      "test_mse_z_K": 0.03397728059935616,
+      "test_mse_z_V": 0.031742937199305744,
+      "secs": 13.9
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Pinned-c-MSE",
+      "ppl": 8.987487699428174,
+      "L_quant": 0.33929116787932256,
+      "cal_attn_mse_K": 0.006712360085216436,
+      "cal_attn_mse_V": 0.006546587487756976,
+      "test_mse_z_K": 0.03386903042119229,
+      "test_mse_z_V": 0.03158225936786039,
+      "secs": 13.87
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Pinned-c-Tail",
+      "ppl": 8.986264540026388,
+      "L_quant": 0.33915506280928737,
+      "cal_attn_mse_K": 0.006712360085216436,
+      "cal_attn_mse_V": 0.006502864495056808,
+      "test_mse_z_K": 0.033868380001513286,
+      "test_mse_z_V": 0.03160907696510549,
+      "secs": 13.81
+    },
+    {
+      "bits": 2,
+      "R": 0,
+      "method": "Pinned-c-Attn",
+      "ppl": 10.17176865446209,
+      "L_quant": 0.4630739173975487,
+      "cal_attn_mse_K": 0.005397682049267161,
+      "cal_attn_mse_V": 0.006502864495056808,
+      "test_mse_z_K": 0.05375409783009673,
+      "test_mse_z_V": 0.03161059070698684,
+      "secs": 13.78
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 6.511779272214856,
+      "L_quant": 0.017070546045544005,
+      "cal_attn_mse_K": 0.0007839448750418162,
+      "cal_attn_mse_V": 0.0007815503099900903,
+      "test_mse_z_K": 0.006708314346033148,
+      "test_mse_z_V": 0.006704199722735211,
+      "secs": 13.72
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 6.667340106592965,
+      "L_quant": 0.04067880923722806,
+      "cal_attn_mse_K": 0.0034723350529978583,
+      "cal_attn_mse_V": 0.0007687777437297427,
+      "test_mse_z_K": 0.00488600322646865,
+      "test_mse_z_V": 0.0046760130854090675,
+      "secs": 13.77
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "Riemann-TailMatched",
+      "ppl": 6.496464539889992,
+      "L_quant": 0.014715925449284467,
+      "cal_attn_mse_K": 0.0009752541775926252,
+      "cal_attn_mse_V": 0.0008638410632049917,
+      "test_mse_z_K": 0.005954705861319478,
+      "test_mse_z_V": 0.005608673397800885,
+      "secs": 13.75
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "Pinned-LM-MSE",
+      "ppl": 6.510483327340043,
+      "L_quant": 0.016871510759750283,
+      "cal_attn_mse_K": 0.0010443819754435424,
+      "cal_attn_mse_V": 0.0009088337137465411,
+      "test_mse_z_K": 0.005854626083940578,
+      "test_mse_z_V": 0.005474793197742353,
+      "secs": 13.73
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "Pinned-LM-Tail",
+      "ppl": 6.522956110503755,
+      "L_quant": 0.018785477833567307,
+      "cal_attn_mse_K": 0.0006873522470034477,
+      "cal_attn_mse_V": 0.0007508541791499587,
+      "test_mse_z_K": 0.006719486420236839,
+      "test_mse_z_V": 0.0062116749697209645,
+      "secs": 13.66
+    },
+    {
+      "bits": 3,
+      "R": 128,
+      "method": "Riemann-Attn-NN",
+      "ppl": 6.524716196955352,
+      "L_quant": 0.019055271007521697,
+      "cal_attn_mse_K": 0.0007313299003806802,
+      "cal_attn_mse_V": 0.0007742586883665581,
+      "test_mse_z_K": 0.006199669761117548,
+      "test_mse_z_V": 0.006005837960013499,
+      "secs": 13.69
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "KIVI-INT",
+      "ppl": 6.691126568973954,
+      "L_quant": 0.044240069387534664,
+      "cal_attn_mse_K": 0.0007839448750418162,
+      "cal_attn_mse_V": 0.0007815503099900903,
+      "test_mse_z_K": 0.006708601742502651,
+      "test_mse_z_V": 0.006704570688634703,
+      "secs": 13.79
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "LloydMax-Asym",
+      "ppl": 6.749386392074549,
+      "L_quant": 0.05290940933866848,
+      "cal_attn_mse_K": 0.0034723350529978583,
+      "cal_attn_mse_V": 0.0007687777437297427,
+      "test_mse_z_K": 0.004886522397464432,
+      "test_mse_z_V": 0.004675974620113266,
+      "secs": 13.85
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "Pinned-LM-MSE",
+      "ppl": 6.661081380841503,
+      "L_quant": 0.0397396543316925,
+      "cal_attn_mse_K": 0.0010443819754435424,
+      "cal_attn_mse_V": 0.0009088337137465411,
+      "test_mse_z_K": 0.005857150280098722,
+      "test_mse_z_V": 0.005474329900062002,
+      "secs": 13.83
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "Pinned-LM-Tail",
+      "ppl": 6.691628742037988,
+      "L_quant": 0.044315117171432605,
+      "cal_attn_mse_K": 0.0006873522470034477,
+      "cal_attn_mse_V": 0.0007508541791499587,
+      "test_mse_z_K": 0.006720374088945391,
+      "test_mse_z_V": 0.006212493658676976,
+      "secs": 13.77
+    },
+    {
+      "bits": 3,
+      "R": 0,
+      "method": "Riemann-Attn-NN",
+      "ppl": 6.6685952105267985,
+      "L_quant": 0.04086703809522623,
+      "cal_attn_mse_K": 0.0007313299003806802,
+      "cal_attn_mse_V": 0.0007742586883665581,
+      "test_mse_z_K": 0.006199694990937132,
+      "test_mse_z_V": 0.006006358721970173,
+      "secs": 13.8
+    }
+  ],
+  "xdomain": [
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 16,
+      "R": 128,
+      "method": "FP16",
+      "ppl": 4.177489280525843,
+      "L_quant": 0.0
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 4.564794439165623,
+      "L_quant": 0.08866306779552052
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 4.678706493310611,
+      "L_quant": 0.11331126592653883
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "Riemann-NN",
+      "ppl": 4.523022771989642,
+      "L_quant": 0.079470109710289
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-MSE",
+      "ppl": 4.535877358449401,
+      "L_quant": 0.08230811319912709
+    },
+    {
+      "dataset": "wikitext-2-valid",
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-Attn",
+      "ppl": 4.653874842659389,
+      "L_quant": 0.10798975661271196
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 16,
+      "R": 128,
+      "method": "FP16",
+      "ppl": 10.084574426235424,
+      "L_quant": 0.0
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 10.997342341856218,
+      "L_quant": 0.08664666649314055
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 10.879906084780558,
+      "L_quant": 0.07591063764881717
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "Riemann-NN",
+      "ppl": 10.967481983724333,
+      "L_quant": 0.08392773953204592
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-MSE",
+      "ppl": 10.906004426513933,
+      "L_quant": 0.07830653055439109
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 2,
+      "R": 128,
+      "method": "Pinned-c-Attn",
+      "ppl": 10.92577828577166,
+      "L_quant": 0.08011800558834059
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 3,
+      "R": 128,
+      "method": "KIVI-INT",
+      "ppl": 10.219070204913674,
+      "L_quant": 0.013248630815845985
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 3,
+      "R": 128,
+      "method": "LloydMax-Asym",
+      "ppl": 10.238802186077283,
+      "L_quant": 0.01517766692530517
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 3,
+      "R": 128,
+      "method": "Pinned-LM-Tail",
+      "ppl": 10.226299076476211,
+      "L_quant": 0.013955771074774777
+    },
+    {
+      "dataset": "c4-validation",
+      "bits": 3,
+      "R": 128,
+      "method": "Riemann-Attn-NN",
+      "ppl": 10.220454325842336,
+      "L_quant": 0.013384066542709051
+    }
+  ],
+  "needle": [
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 2048,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.\n on loan until January ",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 2048,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877. Remember it.\nthe crest , the shape",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 2048,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.\n began producing paper from wood",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 2048,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266. Remember it.\nwar . \n\n\n Pit",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 2048,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864. Remember it.\n 19 May ",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\n was given a state funeral",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.\nthe buildings in the town",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114. Remember it.\n Layne Staley '",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.\n state , with the possibility",
+      "correct": true
+    },
+    {
+      "method": "FP16",
+      "bits": 16,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.\n no idea that the image",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634.\n on loan . The team drew 1",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877. Remember it.\nthe crest , the presence",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.\n began producing paper from wood",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266. Remember it.\nwar . \n\n\n Pit",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864. Remember it.\n 20 June ",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\n was given a state funeral",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.\nthe buildings in the area",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114. Remember it.\n Layne Staley '",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.\n state , with the right",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.\n no idea that Superman was",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.</s>u 's song",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877. Remember it.\nthe crest , the shape",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.\n\nWhat is the special magic",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266. Remember it.</s>y. \n\n",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864. Remember it.\n On 15 June",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\n\nwas given a state funeral",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.\nthe buildings in the town",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114. Remember it.\n\nMusiCares ,",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.\n state within the Yugoslav federation",
+      "correct": true
+    },
+    {
+      "method": "LloydMax-Asym",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.\nto change the cover .",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.\n on loan . Lowe made",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877. Remember it.\n\nthe crest and the shape",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.\n began producing paper from wood",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266. Remember it.\nwar . \n\n\n He",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864. Remember it.\n 20 June ,",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\n was given a state funeral",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.\nthe population of the department",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114.\n Layne Staley 's mother .",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.\n state within Yugoslavia , with",
+      "correct": true
+    },
+    {
+      "method": "Riemann-NN",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.\n no idea that the image",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.\n on loan . York drew",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877.\nthe crest , the length of the crest",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.\n began producing paper from wood",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266.\n22nd Regiment . \n\n\n Pit",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864. Remember it.\n 17 May ,",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128.</s> 312128",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680.\nthe population of the department was affected by",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114.</s> the charity \" LifeRocks \"",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.\n\n state within the Yugoslav federation",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Attn",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.\n\n\n\n\n = = = Reception",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.1,
+      "code": "810634",
+      "output": " 810634. Remember it.\n on a month @-",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.3,
+      "code": "363877",
+      "output": " 363877. Remember it.\nthe crest , the shape",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.5,
+      "code": "718602",
+      "output": " 718602. Remember it.\n began producing paper from wood",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.7,
+      "code": "979266",
+      "output": " 979266. Remember it.\nwar . \n\n\n Pit",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 2048,
+      "depth": 0.9,
+      "code": "156864",
+      "output": " 156864. Remember it.\n 17 May ,",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\n was given a state funeral",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.\nthe buildings in the area",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114.\n Layne Staley 's mother Nancy",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292.\n nation , with the right to enter into",
+      "correct": true
+    },
+    {
+      "method": "Pinned-c-Tail",
+      "bits": 2,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.\n no idea that the image",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\n was given a state funeral",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680.\nthe buildings in the area were destroyed .",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114. Remember it.\n the victims of the ",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292.\n state , with the possibility of entering into",
+      "correct": true
+    },
+    {
+      "method": "KIVI-INT",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.\n no idea that the image",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\n was given a state funeral",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.\nthe buildings in the town",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114. Remember it.\n the victims of the South",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.\n state , while in the",
+      "correct": true
+    },
+    {
+      "method": "Pinned-LM-Tail",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.\n no idea that the image",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.1,
+      "code": "312128",
+      "output": " 312128. Remember it.\n was given a state funeral",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.3,
+      "code": "042680",
+      "output": " 042680. Remember it.\nthe buildings in the area",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.5,
+      "code": "493114",
+      "output": " 493114. Remember it.\n Layne Staley '",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.7,
+      "code": "346292",
+      "output": " 346292. Remember it.\n state , while in the",
+      "correct": true
+    },
+    {
+      "method": "Riemann-Attn-NN",
+      "bits": 3,
+      "length": 4096,
+      "depth": 0.9,
+      "code": "897562",
+      "output": " 897562. Remember it.\n no idea that the image",
+      "correct": true
+    }
+  ],
+  "system": {
+    "kv_elems_per_token": 81920,
+    "theoretical_kv_bytes_per_token": {
+      "FP16": 163840.0,
+      "KIVI_3bit_3.25b": 33280.0,
+      "KIVI_2bit_2.25b": 23040.0
+    },
+    "compression_ratio_vs_fp16": {
+      "KIVI_3bit_3.25b": 4.923,
+      "KIVI_2bit_2.25b": 7.111
+    },
+    "effective_bits_R128": {
+      "3bit_L2048": 4.0469,
+      "3bit_L4096": 3.6484,
+      "3bit_L8192": 3.4492,
+      "2bit_L2048": 3.1094,
+      "2bit_L4096": 2.6797,
+      "2bit_L8192": 2.4648
+    },
+    "decode_latency_ms_per_token": {
+      "prefill_len": 2048,
+      "gen_tokens": 64,
+      "FP16": 143.364,
+      "KIVI-INT-2bit": 143.284,
+      "Pinned-LUT-2bit": 143.31,
+      "Pinned-LUT-3bit": 143.349
+    }
+  },
+  "runtime_s": 1367.9,
+  "gpu_memory": {
+    "cuda:0": {
+      "max_allocated_GB": 13.299,
+      "max_reserved_GB": 13.407
+    },
+    "cuda:1": {
+      "max_allocated_GB": 12.999,
+      "max_reserved_GB": 13.311
+    }
+  }
+}
